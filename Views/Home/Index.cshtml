@@ -1,0 +1,38 @@
+﻿@model List<Prelim_LAB4_BSIT_31A3_RonnelJohn_Vicente.Models.Book>
+
+<h2>Library Books</h2>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Title</th>
+            <th>ISBN</th>
+            <th>Borrowed</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var book in Model)
+        {
+            <tr>
+                <td>@book.Title</td>
+                <td>@book.ISBN</td>
+                <td>@(book.IsBorrowed ? "Yes" : "No")</td>
+                <td>
+                    @if (!book.IsBorrowed)
+                    {
+                        <a asp-action="Borrow" asp-route-userId="1" asp-route-bookId="@book.Id">Borrow</a>
+                    }
+                    else
+                    {
+                        <a asp-action="Return" asp-route-userId="1" asp-route-bookId="@book.Id">Return</a>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<div class="text-center mt-3">
+    <a asp-action="AddBook" class="btn btn-primary">Add New Book</a>
+</div>
